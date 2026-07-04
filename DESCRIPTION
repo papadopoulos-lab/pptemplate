@@ -1,0 +1,18 @@
+Package: pkgdowntemplate
+Title: Shared pkgdown House Style for papadopoulos-lab R Packages
+Version: 0.1.0
+Authors@R: c(
+  person(c("Richard","Aubrey"), "White", email = "hello@rwhite.no", role = c("aut", "cre"),
+    comment = c(ORCID = "0000-0002-6747-1726"))
+  )
+Description: A pkgdown template package that gives every papadopoulos-lab
+    package a consistent Bootstrap 5 house style: Newsreader + Source Sans 3
+    typography, a warm editorial palette, a light navbar, and a common footer.
+    Packages opt in with template: { package: pkgdowntemplate } in their own
+    _pkgdown.yml.
+License: MIT + file LICENSE
+URL: https://papadopoulos-lab.github.io/pkgdowntemplate/, https://github.com/papadopoulos-lab/pkgdowntemplate
+BugReports: https://github.com/papadopoulos-lab/pkgdowntemplate/issues
+Encoding: UTF-8
+Config/Needs/website: pkgdown
+RoxygenNote: 7.3.2
