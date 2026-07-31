@@ -36,5 +36,13 @@ navbar:
 
 footer:
   structure:
-    left:  [developed_by]
+    left:  [developed_by, family_strip]
     right: [built_with]
+  components:
+    family_strip: >
+      <nav class="rw-family" aria-label="package family">
+        <a class="rw-family-label" href="https://papadopoulos-lab.github.io/">packages ↗</a>
+        <a href="https://papadopoulos-lab.github.io/batchit/">batchit</a>
+        <a href="https://skalkidou-lab.github.io/mht/">mht</a>
+        <a href="https://papadopoulos-lab.github.io/swereg/">swereg</a>
+      </nav>
