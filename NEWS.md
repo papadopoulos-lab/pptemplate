@@ -1,3 +1,15 @@
+# pkgdowntemplate 0.2.1
+
+* The family strip is reordered to **swereg, batchit, mht**. 0.2.0 shipped it
+  alphabetical, which put the study-specific classifier ahead of the package a
+  reader actually arrives for. The new order walks outwards from the general to
+  the specific: `swereg` builds the skeletons, `batchit` is what it dispatches
+  with, `mht` is the classifier built on top. The reasoning is recorded as a
+  comment above the component so the next person to add a package does not
+  "fix" it back to alphabetical.
+* No markup, CSS or structural change. Each consuming package picks the new
+  order up on its next pkgdown build.
+
 # pkgdowntemplate 0.2.0
 
 * The shared footer now carries a family strip: a `<nav class="rw-family">` with a

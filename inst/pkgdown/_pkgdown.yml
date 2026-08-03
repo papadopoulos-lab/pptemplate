@@ -39,10 +39,14 @@ footer:
     left:  [developed_by, family_strip]
     right: [built_with]
   components:
+    # Order is deliberate and NOT alphabetical: swereg is the package a reader
+    # arrives for, batchit is what it dispatches with, mht is the study-specific
+    # classifier built on top. Reading left to right walks outwards from the
+    # general to the specific. Keep it in this order when adding a package.
     family_strip: >
       <nav class="rw-family" aria-label="package family">
         <a class="rw-family-label" href="https://papadopoulos-lab.github.io/">packages ↗</a>
+        <a href="https://papadopoulos-lab.github.io/swereg/">swereg</a>
         <a href="https://papadopoulos-lab.github.io/batchit/">batchit</a>
         <a href="https://skalkidou-lab.github.io/mht/">mht</a>
-        <a href="https://papadopoulos-lab.github.io/swereg/">swereg</a>
       </nav>
