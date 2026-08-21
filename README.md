@@ -1,4 +1,4 @@
-# pkgdowntemplate
+# pptemplate
 
 Shared **pkgdown house style** for the papadopoulos-lab R packages — Newsreader
 + Source Sans 3 typography, a warm editorial palette, a light navbar, and a
@@ -9,19 +9,19 @@ package.
 
 ## Use it in a package
 
-1. Declare `pkgdowntemplate` as a website dependency in the package's
+1. Declare `pptemplate` as a website dependency in the package's
    `DESCRIPTION`, as an **inline GitHub ref** (CI installs `Config/Needs/website`
    entries directly with pak, so a bare package name will *not* resolve):
 
    ```
-   Config/Needs/website: papadopoulos-lab/pkgdowntemplate
+   Config/Needs/website: papadopoulos-lab/pptemplate
    ```
 
 2. Point the package's `_pkgdown.yml` at the template:
 
    ```yaml
    template:
-     package: pkgdowntemplate
+     package: pptemplate
 
    # keep your own url + reference: / articles: groups below
    ```
@@ -38,7 +38,7 @@ package's `_pkgdown.yml`:
 
 ```yaml
 template:
-  package: pkgdowntemplate
+  package: pptemplate
   params:
     hero:
       overline: "R package · Swedish registry data"
@@ -82,7 +82,7 @@ inst/pkgdown/
 ## Lineage
 
 Currently shares the rwhite.no house style (see
-[raubreywhite/pkgdowntemplate](https://github.com/raubreywhite/pkgdowntemplate)),
+[raubreywhite/rwtemplate](https://github.com/raubreywhite/rwtemplate)),
 whose component architecture is in turn adapted from
 [niphr/cstemplate](https://github.com/niphr/cstemplate). The lab owns this copy
 so it can diverge into its own brand later.

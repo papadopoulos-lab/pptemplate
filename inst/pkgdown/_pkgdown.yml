@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------------
-# pkgdowntemplate :: inst/pkgdown/_pkgdown.yml
+# pptemplate :: inst/pkgdown/_pkgdown.yml
 # Defaults inherited by every papadopoulos-lab package that sets
-# `template: package: pkgdowntemplate`. Anything here can be overridden in the
+# `template: package: pptemplate`. Anything here can be overridden in the
 # consuming package's own _pkgdown.yml.
 # ---------------------------------------------------------------------------
 

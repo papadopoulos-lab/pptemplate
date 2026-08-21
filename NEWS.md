@@ -1,3 +1,13 @@
+# pptemplate 0.3.0
+
+* **This release renames the package from `pkgdowntemplate` to `pptemplate`.**
+  The GitHub repository is now `papadopoulos-lab/pptemplate`.
+* **Every consuming package MUST change two lines.** Set
+  `Config/Needs/website: papadopoulos-lab/pptemplate` in its `DESCRIPTION`, and
+  `template: package: pptemplate` in its `_pkgdown.yml`. No markup, CSS or SCSS
+  rule changes. The `rw-` class prefix is unchanged, so no consuming package's
+  `index.md` needs an edit.
+
 # pkgdowntemplate 0.2.1
 
 * The family strip is reordered to **swereg, batchit, mht**. 0.2.0 shipped it
