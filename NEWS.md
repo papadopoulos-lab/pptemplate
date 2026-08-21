@@ -7,6 +7,10 @@
   `template: package: pptemplate` in its `_pkgdown.yml`. No markup, CSS or SCSS
   rule changes. The `rw-` class prefix is unchanged, so no consuming package's
   `index.md` needs an edit.
+* **This release adds the shared reusable workflow
+  `.github/workflows/r-package.yml`.** It runs `loc-limit`, then `R-CMD-check`,
+  then `pkgdown`. Every consuming package calls it by full commit SHA, so one
+  edit here cannot change a caller's gate without a diff in that caller.
 
 # pkgdowntemplate 0.2.1
 
