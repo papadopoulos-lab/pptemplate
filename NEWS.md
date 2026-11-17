@@ -1,3 +1,14 @@
+# pptemplate 0.3.1
+
+* The shared workflow takes a new input, `cran-snapshot`, a Posit Package
+  Manager snapshot date in the form `YYYY-MM-DD`. Each job builds the URL from
+  the Ubuntu codename of its runner. batchit kept `noble` in a hand-copied URL
+  after the runner moved to Ubuntu 26.04, and its pkgdown job failed.
+* The job stops with an error when a caller sets both `cran` and
+  `cran-snapshot`, or when `cran-snapshot` is not a `YYYY-MM-DD` date.
+* To migrate a caller, replace `cran: <P3M URL>` with
+  `cran-snapshot: "<date>"` in its `with:` block.
+
 # pptemplate 0.3.0
 
 * **This release renames the package from `pkgdowntemplate` to `pptemplate`.**

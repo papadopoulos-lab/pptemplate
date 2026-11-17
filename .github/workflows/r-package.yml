@@ -49,6 +49,17 @@ on:
           repository that setup-r picks.
         type: string
         default: ""
+      cran-snapshot:
+        description: >
+          A Posit Package Manager snapshot date in the form YYYY-MM-DD. Each
+          job reads VERSION_CODENAME from /etc/os-release on its runner and
+          builds the URL
+          https://packagemanager.posit.co/cran/__linux__/<codename>/<date>.
+          The empty default sets no snapshot. A non-empty value turns off
+          use-public-rspm. The job stops with an error when cran is also set,
+          or when the value is not a YYYY-MM-DD date.
+        type: string
+        default: ""
       use-public-rspm:
         description: >
           Use the public Posit package manager. It takes precedence over cran,
@@ -455,20 +466,47 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # The mirror step resolves the repository for the two setup-r steps
+      # below. It passes cran through unchanged. It builds a P3M URL from
+      # cran-snapshot and the codename of this runner, so a runner upgrade
+      # cannot leave a caller on the packages of an older Ubuntu release.
+      - id: mirror
+        shell: bash
+        env:
+          CRAN: ${{ inputs.cran }}
+          CRAN_SNAPSHOT: ${{ inputs.cran-snapshot }}
+        run: |
+          set -euo pipefail
+          if [ -n "$CRAN" ] && [ -n "$CRAN_SNAPSHOT" ]; then
+            echo "::error::Set cran or cran-snapshot. Do not set both."
+            exit 1
+          fi
+          url="$CRAN"
+          if [ -n "$CRAN_SNAPSHOT" ]; then
+            if [[ ! "$CRAN_SNAPSHOT" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+              echo "::error::cran-snapshot MUST be a YYYY-MM-DD date, not '$CRAN_SNAPSHOT'."
+              exit 1
+            fi
+            # set -u stops the script here if os-release has no VERSION_CODENAME.
+            codename=$(. /etc/os-release && echo "$VERSION_CODENAME")
+            url="https://packagemanager.posit.co/cran/__linux__/$codename/$CRAN_SNAPSHOT"
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
       # Two mutually exclusive steps, because a with: key cannot be omitted by
-      # an expression. The empty cran default leaves setup-r alone.
+      # an expression. An empty mirror URL leaves setup-r alone.
       - uses: r-lib/actions/setup-r@v2
-        if: inputs.cran == ''
+        if: steps.mirror.outputs.url == ''
         with:
           r-version: release
           use-public-rspm: ${{ inputs.use-public-rspm }}
 
       - uses: r-lib/actions/setup-r@v2
-        if: inputs.cran != ''
+        if: steps.mirror.outputs.url != ''
         with:
           r-version: release
           use-public-rspm: false
-          cran: ${{ inputs.cran }}
+          cran: ${{ steps.mirror.outputs.url }}
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
@@ -495,18 +533,45 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # The mirror step resolves the repository for the two setup-r steps
+      # below. It passes cran through unchanged. It builds a P3M URL from
+      # cran-snapshot and the codename of this runner, so a runner upgrade
+      # cannot leave a caller on the packages of an older Ubuntu release.
+      - id: mirror
+        shell: bash
+        env:
+          CRAN: ${{ inputs.cran }}
+          CRAN_SNAPSHOT: ${{ inputs.cran-snapshot }}
+        run: |
+          set -euo pipefail
+          if [ -n "$CRAN" ] && [ -n "$CRAN_SNAPSHOT" ]; then
+            echo "::error::Set cran or cran-snapshot. Do not set both."
+            exit 1
+          fi
+          url="$CRAN"
+          if [ -n "$CRAN_SNAPSHOT" ]; then
+            if [[ ! "$CRAN_SNAPSHOT" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+              echo "::error::cran-snapshot MUST be a YYYY-MM-DD date, not '$CRAN_SNAPSHOT'."
+              exit 1
+            fi
+            # set -u stops the script here if os-release has no VERSION_CODENAME.
+            codename=$(. /etc/os-release && echo "$VERSION_CODENAME")
+            url="https://packagemanager.posit.co/cran/__linux__/$codename/$CRAN_SNAPSHOT"
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
       - uses: r-lib/actions/setup-r@v2
-        if: inputs.cran == ''
+        if: steps.mirror.outputs.url == ''
         with:
           r-version: release
           use-public-rspm: ${{ inputs.use-public-rspm }}
 
       - uses: r-lib/actions/setup-r@v2
-        if: inputs.cran != ''
+        if: steps.mirror.outputs.url != ''
         with:
           r-version: release
           use-public-rspm: false
-          cran: ${{ inputs.cran }}
+          cran: ${{ steps.mirror.outputs.url }}
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
