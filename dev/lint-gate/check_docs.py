@@ -25,6 +25,7 @@ SIBLING, EXPORT, DATASET, GONE = "mht", "add_lmed_v20230509", None, "x2023_add_l
 CASES = [
     (DOCS, "own export", "`csdemo::f()`", "", "f", None),
     (DOCS, "a name that ends a sentence", "Use csdemo::f.", "", "f", None),
+    (DOCS, "a prefix without a name", "Each call has the prefix csdemo::.", "", "f", None),
     (DOCS, "own dataset", "`csdemo::shapes`", "", "f", None),
     (DOCS, "sibling export", f"`{SIBLING}::{EXPORT}()`", "", "f", None),
     (DOCS, "sibling dataset", f"`{SIBLING}::{DATASET or EXPORT}`", "", "f", None),
