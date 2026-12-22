@@ -1,3 +1,12 @@
+# pptemplate 0.3.3
+
+* The static checks have eight more linters. They report code that never runs,
+  blocks of code in comments, and mistakes such as `x == NA`.
+* The static checks fail when the documentation names a function of swereg,
+  batchit or mht that does not exist.
+* The static checks run `pkgdown::check_pkgdown()`, so a help page that is
+  missing from the reference index fails in the first job, not the last.
+
 # pptemplate 0.3.2
 
 * The lint gate scores each method of an R6 class on its own, and then the
