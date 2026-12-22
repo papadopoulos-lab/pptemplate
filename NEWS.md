@@ -1,3 +1,9 @@
+# pptemplate 0.3.2
+
+* The lint gate scores each method of an R6 class on its own, and then the
+  rest of the `R6Class()` call. Before, it added up every method, so a class
+  of simple methods failed. `dev/lint-gate/check_r6.py` tests the check.
+
 # pptemplate 0.3.1
 
 * The shared workflow takes a new input, `cran-snapshot`, a Posit Package
