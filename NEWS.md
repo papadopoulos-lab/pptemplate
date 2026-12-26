@@ -1,3 +1,8 @@
+# pptemplate 0.3.4
+
+* The static checks fail when an article holds more than 2500 authored words, or a table cell holds more than 30. No input changes these limits.
+* The shared workflow takes a new input, `word-limits`, with lines `<path>: <words>` for text files that are not articles.
+
 # pptemplate 0.3.3
 
 * The static checks have eight more linters. They report code that never runs,

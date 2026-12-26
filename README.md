@@ -79,6 +79,20 @@ inst/pkgdown/
 - **Component styling** (hero, code blocks, reference index, footer strip) →
   `extra.scss` (the `$rw-*` tokens are defined at its top).
 
+## Word limits
+
+The shared workflow `.github/workflows/r-package.yml` fails when an article holds more than 2500 authored words, or a table cell holds more than 30. An article is an `.Rmd` or `.qmd` file in `vignettes/` whose name does not start with `_`. No input changes these limits.
+
+To limit the words of other text files, set `word-limits` in the caller:
+
+```yaml
+    with:
+      word-limits: |
+        inst/templates/report.md: 900
+```
+
+The step and its test, `dev/lint-gate/check_words.py`, are the same text in pptemplate, cstemplate and rwtemplate. Change all three together.
+
 ## Lineage
 
 Currently shares the rwhite.no house style (see
