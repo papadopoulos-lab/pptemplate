@@ -1,3 +1,7 @@
+# pptemplate 0.3.5
+
+* The shared workflow calls the workflow of checkit, with the same inputs.
+
 # pptemplate 0.3.4
 
 * The static checks fail when an article holds more than 2500 authored words, or a table cell holds more than 30. No input changes these limits.
@@ -16,7 +20,7 @@
 
 * The lint gate scores each method of an R6 class on its own, and then the
   rest of the `R6Class()` call. Before, it added up every method, so a class
-  of simple methods failed. `dev/lint-gate/check_r6.py` tests the check.
+  of simple methods failed.
 
 # pptemplate 0.3.1
 
